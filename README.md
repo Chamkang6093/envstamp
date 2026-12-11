@@ -11,7 +11,7 @@ fingerprints in an atomic JSON stamp.
 pip install envstamp
 ```
 
-`envstamp` requires Python 3.12 or newer.
+`envstamp` requires Python 3.13 or newer.
 
 ## CLI
 
