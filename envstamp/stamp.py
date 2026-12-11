@@ -8,8 +8,8 @@ from importlib.metadata import Distribution, PackageNotFoundError
 from pathlib import Path
 
 from envstamp.fingerprint import (
-    DistributionFingerprint,
     FINGERPRINT_ALGORITHM,
+    DistributionFingerprint,
     FingerprintError,
     _distribution,
 )
@@ -23,8 +23,7 @@ class Stamp:
 
     def __post_init__(self) -> None:
         if not isinstance(self.metadata, dict) or not all(
-            isinstance(key, str) and isinstance(value, str)
-            for key, value in self.metadata.items()
+            isinstance(key, str) and isinstance(value, str) for key, value in self.metadata.items()
         ):
             raise TypeError("stamp metadata must contain string keys and values")
 
@@ -48,8 +47,7 @@ class Stamp:
     @property
     def summary(self) -> str:
         return ", ".join(
-            f"{package.canonical_name}=={package.version}"
-            for package in self.packages
+            f"{package.canonical_name}=={package.version}" for package in self.packages
         )
 
 
@@ -119,9 +117,7 @@ def read_stamp(file: str | Path) -> Stamp:
     if not isinstance(value, dict):
         raise TypeError("stamp must be a JSON object")
 
-    packages = tuple(
-        DistributionFingerprint(**package) for package in value["packages"]
-    )
+    packages = tuple(DistributionFingerprint(**package) for package in value["packages"])
     return Stamp(
         fingerprint=value["fingerprint"],
         packages=packages,
@@ -158,6 +154,6 @@ def write_stamp(path: str | Path, stamp: Stamp) -> None:
             os.fchmod(temporary_file.fileno(), 0o444)
 
         # Atomic on POSIX when both paths are on the same filesystem.
-        os.replace(temporary_path, stamp_path)
+        temporary_path.replace(stamp_path)
     finally:
         temporary_path.unlink(missing_ok=True)

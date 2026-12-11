@@ -35,9 +35,7 @@ def _distribution(installed: Distribution) -> DistributionFingerprint:
         raise FingerprintError("distribution has no canonical name")
 
     if _is_editable(installed):
-        raise FingerprintError(
-            f"distribution {name!r} is installed in editable mode"
-        )
+        raise FingerprintError(f"distribution {name!r} is installed in editable mode")
 
     manifest = installed.files
     if manifest is None:
